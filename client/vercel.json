@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --workspace=client",
   "rewrites": [
     {
       "source": "/((?!assets|images|favicon\\.svg).*)",

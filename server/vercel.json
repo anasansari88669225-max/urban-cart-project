@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --workspace=server",
   "functions": {
     "src/app.ts": {
       "maxDuration": 60
