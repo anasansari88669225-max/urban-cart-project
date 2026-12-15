@@ -122,7 +122,8 @@ export default function AssistantWidget() {
           const headers: Record<string, string> = { 'Content-Type': 'application/json' };
           const { data: session } = await supabase.auth.getSession();
           if (session?.session?.access_token) headers.Authorization = `Bearer ${session.session.access_token}`;
-          const response = await fetch('/api/ai/chat/stream', {
+          const apiBase = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
+          const response = await fetch(`${apiBase}/api/ai/chat/stream`, {
             method: 'POST',
             headers,
             body: JSON.stringify({

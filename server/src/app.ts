@@ -128,3 +128,8 @@ export function createApp(): Express {
 
   return app;
 }
+
+// Vercel detects this default export and runs the app as a serverless function.
+// The local dev entry point (src/index.ts) calls createApp() + app.listen()
+// and is unaffected by this export.
+export default createApp();

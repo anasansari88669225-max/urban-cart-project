@@ -36,7 +36,10 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
 
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    // In production VITE_API_URL points to the deployed server URL.
+    // In local dev it is unset, so the Vite proxy handles /api/* as before.
+    const apiBase = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
+    response = await fetch(`${apiBase}/api${path}`, {
       method: options.method ?? 'GET',
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
