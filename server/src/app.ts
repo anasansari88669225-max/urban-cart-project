@@ -1,5 +1,5 @@
 import express, { type Express } from 'express';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
 import cors from 'cors';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -13,6 +13,10 @@ import { query } from './db/pool.js';
 
 const serverDir = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.resolve(serverDir, '../../client/dist');
+// Helmet ships its callable middleware as the package default export. Binding
+// it through the namespace keeps the call typed under every module-resolution
+// flavor a deploy pipeline may use (ESM default, CJS interop default).
+const helmet = helmetModule.default;
 
 export function createApp(): Express {
   const app = express();
