@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 function jsonMessage(code: string, message: string) {
   return { success: false as const, error: { code, message } };
